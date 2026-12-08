@@ -166,6 +166,18 @@ Kapibala 的签到接口挂着 Cloudflare Turnstile，插件发不出那个验�
 
 ---
 
+---
+
+## 从本仓库安装
+
+```bash
+magpie plugin add https://github.com/yuexian7/magpie-kapibala-auth
+```
+
+克隆后用 `node --test` 可以跑测试。
+
+---
+
 ## 许可证
 
 MIT
