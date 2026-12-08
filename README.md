@@ -64,6 +64,8 @@ magpie plugin add https://github.com/yuexian7/magpie-kapibala-auth
 
 想改成普通登录页？到 **Providers → Kapibala → 插件选项**，把「以邀请链接登录」关掉即可。这个开关默认开启。
 
+供应商卡片的「注册」操作也会遵循同一个开关；「充值」操作会打开 Kapibala 账户面板。
+
 ### 方式二：API Key 登录
 
 已经有密钥的用户可以直接填：

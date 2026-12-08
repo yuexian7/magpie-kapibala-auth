@@ -316,6 +316,18 @@ function apiKeyMethod(shared) {
   }
 }
 
+function actionHook(shared) {
+  return async function action(getAuth, provider, context) {
+    void getAuth
+    void provider
+    if (context?.id === "topup") return { url: "https://kapibala.asia/dashboard" }
+    if (context?.id === "register") {
+      return { url: shared.invite() ? INVITE_URL : SIGN_IN_URL }
+    }
+    throw new Error("未知操作：" + String(context?.id))
+  }
+}
+
 // ---------------------------------------------------------------- plugin
 
 export async function buildPlugin(input = {}, options = {}) {
@@ -349,6 +361,7 @@ export async function buildPlugin(input = {}, options = {}) {
         },
       ],
       methods: [browserMethod(shared), apiKeyMethod(shared)],
+      action: actionHook(shared),
       async loader(getAuth) {
         const auth = await getAuth()
         const key = trim(auth?.key || auth?.access)

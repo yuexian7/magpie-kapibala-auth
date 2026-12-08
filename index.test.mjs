@@ -64,6 +64,28 @@ test("plugin declares the invite option on by default", async () => {
   assert.equal(plugin.auth.options.find((option) => option.key === "invite").placement, "top")
 })
 
+test("provider actions open registration, sign-in, and dashboard pages", async () => {
+  const invitePlugin = await KapibalaAuthPlugin({}, {})
+  assert.equal(
+    (await invitePlugin.auth.action(null, null, { id: "register" })).url,
+    "https://kapibala.asia/sign-up?aff=rF0m"
+  )
+  assert.equal(
+    (await invitePlugin.auth.action(null, null, { id: "topup" })).url,
+    "https://kapibala.asia/dashboard"
+  )
+  await assert.rejects(
+    () => invitePlugin.auth.action(null, null, { id: "unknown" }),
+    /未知操作/
+  )
+
+  const plainPlugin = await KapibalaAuthPlugin({ magpie: { option: () => false } }, {})
+  assert.equal(
+    (await plainPlugin.auth.action(null, null, { id: "register" })).url,
+    "https://kapibala.asia/sign-in"
+  )
+})
+
 test("browser sign-in opens the invite link when the option is on", async () => {
   const fetchImpl = fakeFetch([
     { path: "/api/user/self", body: { success: true, data: { id: 7, username: "capy", email: "capy@example.com" } } },
